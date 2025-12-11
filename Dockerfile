@@ -24,15 +24,15 @@ FROM cgr.dev/chainguard/wolfi-base
 EXPOSE 27778
 STOPSIGNAL SIGTERM
 
-RUN apk add --no-cache tini
+RUN apk add --no-cache tini netcat-openbsd curl
 
 # URL of SMD (needed for confirming node existence).
-ENV HSM_URL=http://smd:27779
+#ENV HSM_URL=http://smd:27779
 # URL of notification daemon.
-ENV NFD_URL=http://cray-hmnfd
+#ENV NFD_URL=http://cray-hmnfd
 
 # Address of cloud-init server to be added to kernel parameters.
-ENV BSS_ADVERTISE_ADDRESS=localhost
+#ENV BSS_ADVERTISE_ADDRESS=localhost
 
 # Use an insecure (no TLS) connection to Etcd or Postgres (whichever is used).
 # WARNING: Our containers currently do not have certificates set up correctly
@@ -40,15 +40,15 @@ ENV BSS_ADVERTISE_ADDRESS=localhost
 #          will use an insecure connection.  This needs to be corrected before
 #          release.  Once the certificates are properly set up, this can be
 #          set to false.
-ENV BSS_INSECURE=true
+#ENV BSS_INSECURE=true
 
 # Seconds to sleep before retrying boot in iPXE boot script if boot fails
 # for some reason.
-ENV BSS_RETRY_DELAY=30
+#ENV BSS_RETRY_DELAY=30
 # Seconds to sleep before retrying iPXE boot in default boot script.
 # This is for when Etcd is being used and we need to wait for node state to
 # be updated before trying to boot.
-ENV BSS_HSM_RETRIEVAL_DELAY=10
+#ENV BSS_HSM_RETRIEVAL_DELAY=10
 
 # Other potentially useful variables with default values:
 #
@@ -138,7 +138,7 @@ ENV BSS_HSM_RETRIEVAL_DELAY=10
 # Include curl in the final image.
 RUN set -ex \
     && apk -U upgrade \
-    && apk add --no-cache curl
+    && apk add --no-cache curl netcat-openbsd
 
 # Get the boot-script-service and bss-init from the builder stage.
 COPY boot-script-service /usr/local/bin/
